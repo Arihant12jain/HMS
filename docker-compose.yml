@@ -1,0 +1,45 @@
+# Hack-Overflow: PostgreSQL for local development
+# Usage:
+#   1. cp .env.example .env   (then set your own values)
+#   2. docker compose up -d
+#   3. Run the backend from IntelliJ / mvnw (it reads ../.env automatically); API at http://localhost:8184
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hackoverflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # Exposed on localhost so the backend (run from IntelliJ / mvnw) can connect.
+    # Default 5433 avoids clashing with a locally installed Postgres on 5432.
+    ports:
+      - "${DB_HOST:-127.0.0.2}:${DB_PORT:-5434}:5432"
+    # All data is persisted in the named volume below.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+
+  # Uncomment once the frontend exists in ./frontend (Vite dev server; CORS allows localhost:5173)
+  # frontend:
+  #   image: node:20-alpine
+  #   working_dir: /app
+  #   command: sh -c "npm install && npm run dev -- --host"
+  #   volumes:
+  #     - ./frontend:/app
+  #   environment:
+  #     VITE_API_BASE_URL: http://localhost:8184
+  #   ports:
+  #     - "5173:5173"
+  #   depends_on:
+  #     - db
+
+volumes:
+  pgdata:
