@@ -1,0 +1,47 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Other editors
+.vscode/
+
+# Maven build output
+**/target/
+out/
+*.class
+*.jar
+
+# Environment variables and secrets (.env.* also covers .env.example)
+.env
+.env.*
+
+# Maven wrapper (use a locally installed Maven or the IDE's bundled one)
+mvnw
+mvnw.cmd
+.mvn/
+application-local.properties
+application-local.yml
+*.pem
+*.key
+
+# Logs and temp files
+*.log
+logs/
+*.bak
+*.orig
+*.tmp
+
+# Claude / AI tooling and prompt files
+.claude
+CLAUDE.md
+*_PROMPT.md
+*PROMPT*.md
+prompts/
+
+# Generated / local-only files
+depends.txt
+HELP.md
+
+# OS files
+.DS_Store
+Thumbs.db

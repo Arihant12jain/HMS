@@ -1,0 +1,11 @@
+target/
+.idea/
+.mvn/
+.claude
+mvnw
+mvnw.cmd
+*.iml
+HELP.md
+depends.txt
+.env.example
+.env
